@@ -205,6 +205,7 @@
     "**/saucelabs": "7.1.2"
   },
   "overrides": {
-    "@xmldom/xmldom@0.7.5": "0.8.15"
+    "@xmldom/xmldom@0.7.5": "0.8.15",
+    "cross-spawn@6.0.5": "6.0.6"
   }
 }
