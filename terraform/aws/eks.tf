@@ -59,6 +59,18 @@ resource aws_vpc "eks_vpc" {
   })
 }
 
+variable "eks_vpc_flow_log_bucket_arn" {
+  type        = string
+  description = "ARN of the S3 bucket that receives VPC flow logs for the EKS VPC"
+}
+
+resource aws_flow_log "eks_vpc_flow_log" {
+  vpc_id               = aws_vpc.eks_vpc.id
+  traffic_type         = "ALL"
+  log_destination_type = "s3"
+  log_destination      = var.eks_vpc_flow_log_bucket_arn
+}
+
 resource aws_subnet "eks_subnet1" {
   vpc_id                  = aws_vpc.eks_vpc.id
   cidr_block              = "10.10.10.0/24"
