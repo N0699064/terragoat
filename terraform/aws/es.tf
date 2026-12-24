@@ -27,14 +27,19 @@ resource "aws_elasticsearch_domain" "monitoring-framework" {
   }
 }
 
+variable "es_allowed_principal_arns" {
+  type        = list(string)
+  description = "IAM principal ARNs allowed to access the Elasticsearch domain"
+}
+
 data aws_iam_policy_document "policy" {
   statement {
     actions = ["es:*"]
     principals {
       type        = "AWS"
-      identifiers = ["*"]
+      identifiers = var.es_allowed_principal_arns
     }
-    resources = ["*"]
+    resources = ["${aws_elasticsearch_domain.monitoring-framework.arn}/*"]
   }
 }
 
